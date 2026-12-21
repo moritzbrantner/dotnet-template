@@ -1,4 +1,4 @@
-FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS frontend-build
+FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS frontend-build
 WORKDIR /src/apps/frontend
 
 COPY apps/frontend/package.json apps/frontend/package-lock.json ./
@@ -7,7 +7,7 @@ RUN npm ci
 COPY apps/frontend/ ./
 RUN npm run build
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff AS backend-build
+FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e AS backend-build
 WORKDIR /src
 
 COPY src/DotnetTemplate.Api/DotnetTemplate.Api.csproj src/DotnetTemplate.Api/
@@ -18,7 +18,7 @@ RUN dotnet publish src/DotnetTemplate.Api/DotnetTemplate.Api.csproj -c Release -
 
 COPY --from=frontend-build /src/apps/frontend/dist/ /app/publish/wwwroot/
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a25e953272c5 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4 AS final
 WORKDIR /app
 
 ENV ASPNETCORE_URLS=http://+:8080
