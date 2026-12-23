@@ -25,7 +25,7 @@ Open `http://localhost:5173`.
 
 `npm run dev:db` starts Postgres on `localhost:55432` to avoid the common default-port conflict. If you already have Postgres running on `localhost:5432`, override `ConnectionStrings__Postgres` when starting the API.
 
-If you want to run each side separately:
+If you want to run each side separately (set `BACKEND_URL` for the frontend when the API does not run on `http://localhost:5088`):
 
 API:
 
